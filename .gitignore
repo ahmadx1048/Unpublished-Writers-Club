@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# env files — preserve .env.example!
+.env*
+!.env.example
+supabase/.env*
+
+# debug & typescript
+npm-debug.log*
+*.tsbuildinfo
+/coverage
+
+# local archives & OS/IDE files
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+
+# supabase local temp
+.supabase/
+supabase/.branches/
+supabase/.temp/
