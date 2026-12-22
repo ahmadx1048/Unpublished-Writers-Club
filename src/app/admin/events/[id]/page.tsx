@@ -7,6 +7,7 @@ import {
   assignSpecialAwardWinnerAction,
   calculateResultsAction,
   createHallEntryAction,
+  deleteSpecialAwardAction,
   freezeScoringAction,
   publishHallEntryAction,
   publishResultsAction,
@@ -582,6 +583,42 @@ async function AdminEventContent({
                 <Button type="submit" size="sm" variant="outline">Add Award</Button>
               </div>
             </form>
+
+            {specialAwards.length > 0 ? (
+              <div className="space-y-2 border-t border-border pt-3">
+                <div className="text-xs font-medium text-muted-foreground">
+                  Configured Awards ({specialAwards.length})
+                </div>
+                {specialAwards.map((a) => (
+                  <div
+                    key={a.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2 text-xs"
+                  >
+                    <div>
+                      <span className="font-medium text-foreground">{a.name}</span>{" "}
+                      <span className="font-mono text-muted-foreground">({a.slug})</span>
+                      {a.is_peoples_choice ? (
+                        <Badge variant="warning" className="ml-2">
+                          auto
+                        </Badge>
+                      ) : null}
+                      {a.description ? (
+                        <div className="mt-0.5 text-muted-foreground">
+                          {a.description}
+                        </div>
+                      ) : null}
+                    </div>
+                    <form action={deleteSpecialAwardAction}>
+                      <input type="hidden" name="eventId" value={event.id} />
+                      <input type="hidden" name="awardId" value={a.id} />
+                      <Button type="submit" variant="destructive" size="sm">
+                        Remove
+                      </Button>
+                    </form>
+                  </div>
+                ))}
+              </div>
+            ) : null}
 
             {specialAwards.filter((a) => !a.is_peoples_choice).length > 0 && approvedSubmissions.length > 0 ? (
               <form action={assignSpecialAwardWinnerAction} className="space-y-2 border-t border-neutral-800 pt-3">

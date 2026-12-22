@@ -433,3 +433,20 @@ export async function publishHallEntryAction(formData: FormData) {
   revalidatePath(`/admin/events/${eventId.data}`);
   revalidatePath("/hall");
 }
+
+export async function deleteSpecialAwardAction(formData: FormData) {
+  const ctx = await checkAdminAction();
+  if (!ctx) return;
+
+  const eventId = z.uuid().safeParse(formData.get("eventId"));
+  const awardId = z.uuid().safeParse(formData.get("awardId"));
+  if (!eventId.success || !awardId.success) return;
+
+  await ctx.supabase.rpc("admin_delete_special_award", {
+    p_event_id: eventId.data,
+    p_award_id: awardId.data,
+  });
+
+  revalidatePath(`/admin/events/${eventId.data}`);
+  revalidatePath("/events");
+}

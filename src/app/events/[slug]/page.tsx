@@ -154,6 +154,34 @@ async function EventDetail({
         </Card>
       </div>
 
+      {specialAwards.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Special Awards ({specialAwards.length})</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2 sm:grid-cols-2">
+            {specialAwards.map((a) => (
+              <div
+                key={a.id}
+                className="rounded-md border border-border px-3 py-2 text-sm"
+              >
+                <div className="flex items-center justify-between gap-2 font-medium">
+                  <span>{a.name}</span>
+                  {a.is_peoples_choice ? (
+                    <Badge variant="warning">Reader Vote</Badge>
+                  ) : null}
+                </div>
+                {a.description ? (
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {a.description}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
       {event.rules_markdown ? (
         <Card>
           <CardHeader>

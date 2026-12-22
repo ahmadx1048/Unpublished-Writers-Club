@@ -839,6 +839,9 @@ isOneToOne: false
 "admin_deactivate_user":
 { Args: { "p_reason": string,"p_target_id": string }; Returns: undefined
                            },
+"admin_delete_special_award":
+{ Args: { "p_award_id": string,"p_event_id": string }; Returns: undefined
+                           },
 "admin_extend_event_deadline":
 { Args: { "p_event_id": string,"p_new_deadline_at": string,"p_reason": string }; Returns: undefined
                            },

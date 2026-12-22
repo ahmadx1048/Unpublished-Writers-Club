@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { signIn, signOut } from "@/features/auth/actions";
 import { getAuthenticatedProfile } from "@/lib/supabase/server";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 async function HeaderAuthControls() {
@@ -21,31 +22,31 @@ async function HeaderAuthControls() {
     <div className="flex items-center gap-3">
       <Link
         href="/my/submissions"
-        className="text-sm text-neutral-300 transition hover:text-white"
+        className="text-sm text-muted-foreground transition hover:text-foreground"
       >
         My Submissions
       </Link>
       <Link
         href="/judge"
-        className="text-sm text-neutral-300 transition hover:text-white"
+        className="text-sm text-muted-foreground transition hover:text-foreground"
       >
         Judge
       </Link>
       <Link
         href="/messages"
-        className="text-sm text-neutral-300 transition hover:text-white"
+        className="text-sm text-muted-foreground transition hover:text-foreground"
       >
         Messages
       </Link>
       {profile.role === "admin" ? (
         <Link
           href="/admin"
-          className="rounded border border-amber-700/50 bg-amber-950/50 px-2 py-0.5 text-xs text-amber-200 transition hover:bg-amber-900/60"
+          className="rounded-md border border-primary/40 bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary transition hover:bg-primary/25"
         >
           Admin
         </Link>
       ) : null}
-      <span className="hidden text-sm text-neutral-400 sm:inline">
+      <span className="hidden text-sm text-muted-foreground sm:inline">
         {profile.username}
       </span>
       <form action={signOut}>
@@ -59,32 +60,38 @@ async function HeaderAuthControls() {
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-neutral-800/80 bg-neutral-950/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-6">
-          <Link href="/" className="font-serif text-lg font-semibold tracking-tight">
+          <Link
+            href="/"
+            className="font-serif text-lg font-semibold tracking-tight text-foreground"
+          >
             UNPUBLISHED
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-neutral-400">
-            <Link href="/events" className="transition hover:text-white">
+          <nav className="flex items-center gap-4 text-sm text-muted-foreground">
+            <Link href="/events" className="transition hover:text-foreground">
               Events
             </Link>
-            <Link href="/stories" className="transition hover:text-white">
+            <Link href="/stories" className="transition hover:text-foreground">
               Stories
             </Link>
-            <Link href="/hall" className="transition hover:text-white">
+            <Link href="/hall" className="transition hover:text-foreground">
               Hall
             </Link>
           </nav>
         </div>
 
-        <Suspense
-          fallback={
-            <div className="h-8 w-28 animate-pulse rounded-md bg-neutral-900" />
-          }
-        >
-          <HeaderAuthControls />
-        </Suspense>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Suspense
+            fallback={
+              <div className="h-8 w-28 animate-pulse rounded-md bg-muted" />
+            }
+          >
+            <HeaderAuthControls />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

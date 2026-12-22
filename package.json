@@ -32,7 +32,7 @@
     "@types/react-dom": "^19.1.2",
     "eslint": "^9.25.1",
     "eslint-config-next": "16.1.6",
-    "supabase": "^2.20.12",
+    "supabase": "^3.8.0",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
     "vitest": "^3.1.2"

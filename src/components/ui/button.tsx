@@ -6,15 +6,15 @@ type ButtonSize = "default" | "sm" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   default:
-    "bg-neutral-100 text-neutral-950 hover:bg-neutral-200 disabled:bg-neutral-700 disabled:text-neutral-400",
+    "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
   secondary:
-    "bg-neutral-800 text-neutral-100 hover:bg-neutral-700",
+    "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
   outline:
-    "border border-neutral-700 bg-transparent text-neutral-100 hover:bg-neutral-900",
+    "border border-border bg-transparent text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground",
   ghost:
-    "text-neutral-300 hover:bg-neutral-900 hover:text-neutral-100",
+    "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
   destructive:
-    "bg-red-900/80 text-red-100 border border-red-700/60 hover:bg-red-900",
+    "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -34,7 +34,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,

@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 type BadgeVariant = "default" | "secondary" | "outline" | "success" | "warning" | "destructive";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  default: "bg-neutral-100 text-neutral-950",
-  secondary: "bg-neutral-800 text-neutral-200",
-  outline: "border border-neutral-700 text-neutral-300",
-  success: "border border-emerald-700/60 bg-emerald-950/60 text-emerald-200",
-  warning: "border border-amber-700/60 bg-amber-950/60 text-amber-200",
-  destructive: "border border-red-700/60 bg-red-950/60 text-red-200",
+  default: "bg-primary text-primary-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
+  outline: "border border-border text-foreground",
+  success: "border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  warning: "border border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  destructive: "border border-destructive/40 bg-destructive/15 text-destructive",
 };
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
