@@ -6,15 +6,15 @@ type ButtonSize = "default" | "sm" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   default:
-    "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+    "bg-primary text-primary-foreground shadow-sm hover:-translate-y-[0.5px] hover:bg-primary/90 hover:shadow-md active:translate-y-[1px] active:shadow-none",
   secondary:
-    "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
+    "bg-secondary text-secondary-foreground shadow-xs hover:-translate-y-[0.5px] hover:bg-secondary/80 hover:shadow-sm active:translate-y-[1px] active:shadow-none",
   outline:
-    "border border-border bg-transparent text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground",
+    "border border-border bg-transparent text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground active:translate-y-[1px] active:shadow-none",
   ghost:
-    "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+    "text-muted-foreground hover:bg-accent hover:text-accent-foreground active:translate-y-[1px]",
   destructive:
-    "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
+    "bg-destructive text-destructive-foreground shadow-sm hover:-translate-y-[0.5px] hover:bg-destructive/90 hover:shadow-md active:translate-y-[1px] active:shadow-none",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -34,7 +34,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,
