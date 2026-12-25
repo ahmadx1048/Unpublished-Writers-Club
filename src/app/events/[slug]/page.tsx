@@ -6,6 +6,7 @@ import { getAuthenticatedProfile } from "@/lib/supabase/server";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EventEntryInteractions } from "@/components/event-entry-interactions";
+import { MarkdownText } from "@/components/markdown-text";
 import { SubmissionUploadForm } from "@/components/submission-upload-form";
 
 function formatDate(iso: string | null, tz: string) {
@@ -188,9 +189,7 @@ async function EventDetail({
             <CardTitle>Rules</CardTitle>
           </CardHeader>
           <CardContent>
-            <pre className="whitespace-pre-wrap font-sans text-sm text-neutral-300">
-              {event.rules_markdown}
-            </pre>
+            <MarkdownText content={event.rules_markdown} />
           </CardContent>
         </Card>
       ) : null}
