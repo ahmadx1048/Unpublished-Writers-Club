@@ -84,7 +84,7 @@ export async function getAdminEventDetail(eventId: string) {
   }));
 
   const eligibleMembers = (allProfiles ?? []).filter(
-    (p) => p.role === "member" && !p.deactivated_at,
+    (p) => !p.deactivated_at,
   );
 
   return {
