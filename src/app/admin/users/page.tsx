@@ -46,7 +46,7 @@ async function UsersList() {
                 required
                 minLength={5}
                 placeholder="Role change reason (>=5 chars)"
-                className="h-8 w-52 text-xs"
+                className="h-8 w-full text-xs sm:w-52"
               />
               <Button type="submit" variant="outline" size="sm">
                 {u.role === "admin" ? "Demote to Member" : "Promote to Admin"}
@@ -66,7 +66,7 @@ async function UsersList() {
                   required
                   minLength={5}
                   placeholder="Status reason (>=5 chars)"
-                  className="h-8 w-48 text-xs"
+                  className="h-8 w-full text-xs sm:w-48"
                 />
                 <Button
                   type="submit"

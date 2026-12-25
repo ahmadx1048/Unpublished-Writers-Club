@@ -171,7 +171,7 @@ async function MySubmissionsList() {
                         name="pseudonym"
                         defaultValue={hall.pseudonym ?? ""}
                         placeholder="Pseudonym (if selected)"
-                        className="h-8 w-44 text-xs"
+                        className="h-8 w-full text-xs sm:w-44"
                       />
                     </div>
                     <label className="flex items-center gap-2 text-neutral-300">

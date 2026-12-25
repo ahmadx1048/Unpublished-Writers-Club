@@ -387,7 +387,7 @@ async function AdminEventContent({
                         required
                         minLength={5}
                         placeholder="Removal reason (>=5 chars)"
-                        className="h-8 w-48 text-xs"
+                        className="h-8 w-full text-xs sm:w-48"
                       />
                       <Button type="submit" variant="destructive" size="sm">
                         Remove
@@ -470,7 +470,7 @@ async function AdminEventContent({
                       required
                       minLength={5}
                       placeholder="Rejection reason (>=5 chars)"
-                      className="h-8 w-56 text-xs"
+                      className="h-8 w-full text-xs sm:w-56"
                     />
                     <Button type="submit" variant="outline" size="sm">
                       Reject
@@ -486,7 +486,7 @@ async function AdminEventContent({
                       required
                       minLength={5}
                       placeholder="DQ reason (>=5 chars)"
-                      className="h-8 w-48 text-xs"
+                      className="h-8 w-full text-xs sm:w-48"
                     />
                     <Button type="submit" variant="destructive" size="sm">
                       Disqualify

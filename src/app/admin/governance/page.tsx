@@ -70,7 +70,7 @@ async function GovernanceContent() {
                       required
                       minLength={5}
                       placeholder="Rejection reason (>=5 chars)"
-                      className="h-8 w-56 text-xs"
+                      className="h-8 w-full text-xs sm:w-56"
                     />
                     <Button type="submit" variant="destructive" size="sm">
                       Reject
@@ -120,7 +120,7 @@ async function GovernanceContent() {
                     required
                     minLength={5}
                     placeholder="Moderation reason (>=5 chars)"
-                    className="h-8 w-56 text-xs"
+                    className="h-8 w-full text-xs sm:w-56"
                   />
                   <Button type="submit" size="sm" variant="outline">
                     Apply
