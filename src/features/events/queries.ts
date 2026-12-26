@@ -52,6 +52,7 @@ export async function getEventBySlug(slug: string) {
       .from("v_event_submissions")
       .select("id, entry_code, title, synopsis, status, word_count_checked")
       .eq("event_id", event.id)
+      .eq("status", "approved")
       .order("random_sort_key", { ascending: true }),
     supabase
       .from("event_results")
