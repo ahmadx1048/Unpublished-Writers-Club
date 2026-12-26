@@ -15,8 +15,15 @@ export async function castVoteAction(
 ): Promise<VoteFeedbackState> {
   const submissionId = z.uuid().safeParse(formData.get("submissionId"));
   const slug = z.string().trim().min(1).safeParse(formData.get("slug"));
-  if (!submissionId.success || !slug.success) {
-    return { ok: false, message: "Invalid vote request." };
+  const ratingRaw = Number.parseFloat(String(formData.get("rating") ?? ""));
+  if (
+    !submissionId.success ||
+    !slug.success ||
+    !Number.isFinite(ratingRaw) ||
+    ratingRaw < 0 ||
+    ratingRaw > 10
+  ) {
+    return { ok: false, message: "Enter a rating between 0 and 10." };
   }
 
   const { supabase, user, profile } = await getAuthenticatedProfile();
@@ -24,16 +31,20 @@ export async function castVoteAction(
     return { ok: false, message: "You must be signed in with an active account." };
   }
 
-  const { error } = await supabase.rpc("cast_vote", {
-    p_submission_id: submissionId.data,
-  });
+  const { error } = await supabase.rpc(
+    "rate_submission" as never,
+    {
+      p_submission_id: submissionId.data,
+      p_rating: Math.round(ratingRaw * 100) / 100,
+    } as never,
+  );
 
   if (error) {
     return { ok: false, message: error.message };
   }
 
   revalidatePath(`/events/${slug.data}`);
-  return { ok: true, message: "Vote recorded!" };
+  return { ok: true, message: "Rating saved!" };
 }
 
 export async function postEventFeedbackAction(

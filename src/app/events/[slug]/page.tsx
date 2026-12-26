@@ -64,14 +64,14 @@ async function EventDetail({
     version: number;
     status: string;
   } | null = null;
-  let votedSubIds = new Set<string>();
+  const myRatingBySub = new Map<string, number>();
 
   if (user && profile && !profile.deactivated_at) {
     const [{ data: mySubs }, { data: myVotes }] = await Promise.all([
       supabase.rpc("get_my_submissions"),
       supabase
         .from("reader_votes")
-        .select("submission_id")
+        .select("*")
         .eq("event_id", event.id),
     ]);
     const match = (mySubs ?? []).find((s) => s.event_id === event.id);
@@ -83,7 +83,11 @@ async function EventDetail({
         status: match.status,
       };
     }
-    votedSubIds = new Set((myVotes ?? []).map((v) => v.submission_id));
+    for (const v of (myVotes ?? []) as { submission_id: string; rating?: number }[]) {
+      if (typeof v.rating === "number") {
+        myRatingBySub.set(v.submission_id, v.rating);
+      }
+    }
   }
 
   const isActiveUser = Boolean(user && profile && !profile.deactivated_at);
@@ -325,7 +329,7 @@ async function EventDetail({
                     status: s.status ?? "approved",
                   }}
                   canVote={isActiveUser && isVotingWindow && s.status === "approved"}
-                  hasVoted={votedSubIds.has(s.id)}
+                  myRating={myRatingBySub.get(s.id) ?? null}
                   canComment={isActiveUser}
                   feedback={feedbackBySubmission[s.id] ?? []}
                 />

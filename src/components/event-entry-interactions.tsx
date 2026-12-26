@@ -8,6 +8,7 @@ import {
 } from "@/features/voting/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ViewSubmissionPdfButton } from "@/components/view-submission-pdf-button";
 
@@ -29,7 +30,7 @@ interface EventEntryInteractionsProps {
     status: string;
   };
   canVote: boolean;
-  hasVoted: boolean;
+  myRating: number | null;
   canComment: boolean;
   feedback: EntryFeedbackItem[];
 }
@@ -41,7 +42,7 @@ export function EventEntryInteractions({
   eventMode,
   submission,
   canVote,
-  hasVoted,
+  myRating,
   canComment,
   feedback,
 }: EventEntryInteractionsProps) {
@@ -75,14 +76,26 @@ export function EventEntryInteractions({
           <Badge variant="outline">{submission.status}</Badge>
           <ViewSubmissionPdfButton submissionId={submission.id} />
 
-          {hasVoted ? (
-            <Badge variant="success">Voted</Badge>
-          ) : canVote ? (
-            <form action={voteAction}>
+          {myRating !== null ? (
+            <Badge variant="success">Rated {myRating}/10</Badge>
+          ) : null}
+          {canVote ? (
+            <form action={voteAction} className="flex items-center gap-1.5">
               <input type="hidden" name="submissionId" value={submission.id} />
               <input type="hidden" name="slug" value={slug} />
+              <Input
+                name="rating"
+                type="number"
+                step="0.1"
+                min="0"
+                max="10"
+                required
+                defaultValue={myRating ?? ""}
+                placeholder="0–10"
+                className="h-8 w-20 text-xs"
+              />
               <Button type="submit" size="sm" disabled={votePending}>
-                {votePending ? "Voting..." : "Vote"}
+                {votePending ? "Saving..." : myRating !== null ? "Update" : "Rate"}
               </Button>
             </form>
           ) : null}
